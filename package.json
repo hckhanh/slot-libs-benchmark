@@ -1,0 +1,43 @@
+{
+  "name": "slot-libs-benchmark",
+  "module": "index.ts",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "compile": "bun run bench/compile.ts",
+    "bench:env": "bun run bench/env.ts",
+    "bench:bundle": "bun run bench/bundle-size.ts",
+    "bench:runtime": "bun run bench/runtime.tsx",
+    "bench:runtime-multi": "bun run bench/runtime-multi.ts",
+    "bench:compiler": "bun run bench/compiler.tsx",
+    "bench:bailouts": "bun run bench/diagnose-bailouts.ts",
+    "bench:report": "bun run bench/report.ts",
+    "bench": "bun run compile && bun run bench:env && bun run bench:bundle && bun run bench:bailouts && bun run bench:runtime-multi && bun run bench:compiler && bun run bench:report",
+    "bench:quick": "bun run compile && bun run bench:bundle && bun run bench:runtime && bun run bench:compiler && bun run bench:report"
+  },
+  "devDependencies": {
+    "@babel/core": "^7.29.0",
+    "@babel/preset-env": "^7.29.3",
+    "@babel/preset-react": "^7.28.5",
+    "@babel/preset-typescript": "^7.28.5",
+    "@happy-dom/global-registrator": "^20.9.0",
+    "@types/bun": "latest",
+    "@types/react": "^19.2.14",
+    "@types/react-dom": "^19.2.3",
+    "babel-plugin-react-compiler": "^1.0.0",
+    "esbuild": "^0.28.0",
+    "gzip-size": "^7.0.0",
+    "happy-dom": "^20.9.0",
+    "tinybench": "^6.0.1"
+  },
+  "peerDependencies": {
+    "typescript": "^5"
+  },
+  "dependencies": {
+    "@ariakit/react": "^0.4.26",
+    "@base-ui/react": "^1.4.1",
+    "@radix-ui/react-slot": "^1.2.4",
+    "react": "^19.2.5",
+    "react-dom": "^19.2.5"
+  }
+}

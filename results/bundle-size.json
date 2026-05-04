@@ -1,0 +1,66 @@
+{
+  "generatedAt": "2026-05-04T16:47:01.652Z",
+  "results": [
+    {
+      "name": "plain-button",
+      "raw": 169,
+      "gzip": 146,
+      "brotli": 112
+    },
+    {
+      "name": "manual-clone",
+      "raw": 684,
+      "gzip": 416,
+      "brotli": 369
+    },
+    {
+      "name": "radix-slot",
+      "raw": 2242,
+      "gzip": 1013,
+      "brotli": 930
+    },
+    {
+      "name": "base-ui-render",
+      "raw": 4553,
+      "gzip": 1972,
+      "brotli": 1774
+    },
+    {
+      "name": "ariakit-role",
+      "raw": 1977,
+      "gzip": 958,
+      "brotli": 874
+    },
+    {
+      "name": "plain-button.compiled",
+      "raw": 375,
+      "gzip": 262,
+      "brotli": 226
+    },
+    {
+      "name": "manual-clone.compiled",
+      "raw": 684,
+      "gzip": 413,
+      "brotli": 367
+    },
+    {
+      "name": "radix-slot.compiled",
+      "raw": 2499,
+      "gzip": 1156,
+      "brotli": 1052
+    },
+    {
+      "name": "base-ui-render.compiled",
+      "raw": 4887,
+      "gzip": 2152,
+      "brotli": 1916
+    },
+    {
+      "name": "ariakit-role.compiled",
+      "raw": 2217,
+      "gzip": 1099,
+      "brotli": 999
+    }
+  ],
+  "baseline": "plain-button"
+}

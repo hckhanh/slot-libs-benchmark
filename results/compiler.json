@@ -1,0 +1,108 @@
+{
+  "generatedAt": "2026-05-04T16:49:40.901Z",
+  "N": 200,
+  "rows": [
+    {
+      "name": "plain-button — uncompiled",
+      "state": "completed",
+      "opsPerSec": 827.8135195517305,
+      "avgMs": 1.2507112225000072,
+      "p99Ms": 2.8962595800001827,
+      "samples": 1200
+    },
+    {
+      "name": "plain-button — compiled",
+      "state": "completed",
+      "opsPerSec": 47742.43728228335,
+      "avgMs": 0.0226250197891357,
+      "p99Ms": 0.05325083999992802,
+      "samples": 66299
+    },
+    {
+      "name": "manual-clone — uncompiled",
+      "state": "completed",
+      "opsPerSec": 835.258566231097,
+      "avgMs": 1.2360371540362258,
+      "p99Ms": 2.80947145999975,
+      "samples": 1214
+    },
+    {
+      "name": "manual-clone — compiled",
+      "state": "completed",
+      "opsPerSec": 47644.44190638687,
+      "avgMs": 0.02242359180195401,
+      "p99Ms": 0.04812500000025466,
+      "samples": 66894
+    },
+    {
+      "name": "radix-slot — uncompiled",
+      "state": "completed",
+      "opsPerSec": 841.584385257182,
+      "avgMs": 1.22080169487387,
+      "p99Ms": 2.595018760000603,
+      "samples": 1229
+    },
+    {
+      "name": "radix-slot — compiled",
+      "state": "completed",
+      "opsPerSec": 47242.27706875679,
+      "avgMs": 0.022663894084763762,
+      "p99Ms": 0.050416000000041095,
+      "samples": 66185
+    },
+    {
+      "name": "base-ui-render — uncompiled",
+      "state": "completed",
+      "opsPerSec": 680.0388881655655,
+      "avgMs": 1.526698644964431,
+      "p99Ms": 3.4421801199996827,
+      "samples": 983
+    },
+    {
+      "name": "base-ui-render — compiled",
+      "state": "completed",
+      "opsPerSec": 44442.31546626284,
+      "avgMs": 0.02425825438667987,
+      "p99Ms": 0.05362500000046566,
+      "samples": 61835
+    },
+    {
+      "name": "ariakit-role — uncompiled",
+      "state": "completed",
+      "opsPerSec": 504.83016917231487,
+      "avgMs": 2.106753035112317,
+      "p99Ms": 6.610881250000251,
+      "samples": 712
+    },
+    {
+      "name": "ariakit-role — compiled",
+      "state": "completed",
+      "opsPerSec": 40184.67005469353,
+      "avgMs": 0.026777231193541626,
+      "p99Ms": 0.06533299999864539,
+      "samples": 56018
+    }
+  ],
+  "speedups": [
+    {
+      "name": "plain-button",
+      "speedup": 57.67293738828567
+    },
+    {
+      "name": "manual-clone",
+      "speedup": 57.04154836911273
+    },
+    {
+      "name": "radix-slot",
+      "speedup": 56.1349258569239
+    },
+    {
+      "name": "base-ui-render",
+      "speedup": 65.35260885763154
+    },
+    {
+      "name": "ariakit-role",
+      "speedup": 79.60037356835781
+    }
+  ]
+}

@@ -1,0 +1,156 @@
+{
+  "generatedAt": "2026-05-04T16:48:35.988Z",
+  "N": 200,
+  "mountDefault": [
+    {
+      "name": "plain-button",
+      "state": "completed",
+      "opsPerSec": 662.687753592203,
+      "avgMs": 1.6172849170258525,
+      "p99Ms": 3.776636839999801,
+      "samples": 928
+    },
+    {
+      "name": "manual-clone",
+      "state": "completed",
+      "opsPerSec": 657.6092283177937,
+      "avgMs": 1.620178538876891,
+      "p99Ms": 3.5730412500001876,
+      "samples": 926
+    },
+    {
+      "name": "radix-slot",
+      "state": "completed",
+      "opsPerSec": 658.9598041667488,
+      "avgMs": 1.6247798549783157,
+      "p99Ms": 3.832163159999881,
+      "samples": 924
+    },
+    {
+      "name": "base-ui-render",
+      "state": "completed",
+      "opsPerSec": 564.0368225876948,
+      "avgMs": 1.929553613110561,
+      "p99Ms": 4.5927680699997575,
+      "samples": 778
+    },
+    {
+      "name": "ariakit-role",
+      "state": "completed",
+      "opsPerSec": 539.6161534242369,
+      "avgMs": 1.9677497208387844,
+      "p99Ms": 4.184932040000258,
+      "samples": 763
+    }
+  ],
+  "mountSlotted": [
+    {
+      "name": "manual-clone",
+      "state": "completed",
+      "opsPerSec": 484.5028005983514,
+      "avgMs": 2.198298146412933,
+      "p99Ms": 4.664746999998782,
+      "samples": 683
+    },
+    {
+      "name": "radix-slot",
+      "state": "completed",
+      "opsPerSec": 350.6345768445919,
+      "avgMs": 2.9802866884920807,
+      "p99Ms": 5.373107280000512,
+      "samples": 504
+    },
+    {
+      "name": "base-ui-render",
+      "state": "completed",
+      "opsPerSec": 457.10233522411437,
+      "avgMs": 2.3262703891472727,
+      "p99Ms": 4.794389479999366,
+      "samples": 645
+    },
+    {
+      "name": "ariakit-role",
+      "state": "completed",
+      "opsPerSec": 409.8509543693029,
+      "avgMs": 2.5808288848797427,
+      "p99Ms": 5.368342560000826,
+      "samples": 582
+    }
+  ],
+  "updateDefault": [
+    {
+      "name": "plain-button",
+      "state": "completed",
+      "opsPerSec": 539.1495709354673,
+      "avgMs": 1.9558550143416535,
+      "p99Ms": 4.5356327200015265,
+      "samples": 767
+    },
+    {
+      "name": "manual-clone",
+      "state": "completed",
+      "opsPerSec": 529.5709429991329,
+      "avgMs": 1.993113442970841,
+      "p99Ms": 4.5116270100013205,
+      "samples": 754
+    },
+    {
+      "name": "radix-slot",
+      "state": "completed",
+      "opsPerSec": 523.6837883926783,
+      "avgMs": 2.0344504810298414,
+      "p99Ms": 5.19599913000009,
+      "samples": 738
+    },
+    {
+      "name": "base-ui-render",
+      "state": "completed",
+      "opsPerSec": 470.3561828291297,
+      "avgMs": 2.246911053892223,
+      "p99Ms": 4.931036359999423,
+      "samples": 668
+    },
+    {
+      "name": "ariakit-role",
+      "state": "completed",
+      "opsPerSec": 349.2949011096287,
+      "avgMs": 2.9711913754939836,
+      "p99Ms": 5.896048250002967,
+      "samples": 506
+    }
+  ],
+  "updateSlotted": [
+    {
+      "name": "manual-clone",
+      "state": "completed",
+      "opsPerSec": 467.10137108102157,
+      "avgMs": 2.248360724550898,
+      "p99Ms": 5.054962389995563,
+      "samples": 668
+    },
+    {
+      "name": "radix-slot",
+      "state": "completed",
+      "opsPerSec": 236.50081800768348,
+      "avgMs": 4.4023773460412325,
+      "p99Ms": 8.519474999999511,
+      "samples": 341
+    },
+    {
+      "name": "base-ui-render",
+      "state": "completed",
+      "opsPerSec": 426.0008999570252,
+      "avgMs": 2.509398903010188,
+      "p99Ms": 5.465598770000063,
+      "samples": 598
+    },
+    {
+      "name": "ariakit-role",
+      "state": "completed",
+      "opsPerSec": 301.18880478819835,
+      "avgMs": 3.5007246325580845,
+      "p99Ms": 7.247207499998476,
+      "samples": 430
+    }
+  ]
+}

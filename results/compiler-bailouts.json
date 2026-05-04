@@ -1,0 +1,41 @@
+{
+  "generatedAt": "2026-05-04T16:47:02.070Z",
+  "diagnostics": [
+    {
+      "file": "manual-clone",
+      "fnName": null,
+      "reason": "Cannot access refs during render",
+      "description": "React refs are values that are not needed for rendering. Refs should only be accessed outside of render, such as in event handlers or effects. Accessing a ref value (the `current` property) during render can cause your component not to update as expected (https://react.dev/reference/react/useRef)",
+      "loc": {
+        "start": {
+          "line": 36,
+          "column": 7,
+          "index": 1220
+        },
+        "end": {
+          "line": 55,
+          "column": 1,
+          "index": 1900
+        }
+      }
+    },
+    {
+      "file": "manual-clone",
+      "fnName": null,
+      "reason": "Cannot access refs during render",
+      "description": "React refs are values that are not needed for rendering. Refs should only be accessed outside of render, such as in event handlers or effects. Accessing a ref value (the `current` property) during render can cause your component not to update as expected (https://react.dev/reference/react/useRef)",
+      "loc": {
+        "start": {
+          "line": 36,
+          "column": 7,
+          "index": 1220
+        },
+        "end": {
+          "line": 55,
+          "column": 1,
+          "index": 1900
+        }
+      }
+    }
+  ]
+}
