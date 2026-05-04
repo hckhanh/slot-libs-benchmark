@@ -27,6 +27,7 @@ import { Button as ManualButton } from '../src/implementations/manual-clone';
 import { Button as RadixButton } from '../src/implementations/radix-slot';
 import { Button as BaseUIButton } from '../src/implementations/base-ui-render';
 import { Button as AriakitButton } from '../src/implementations/ariakit-role';
+import { Button as CustomButton } from '../src/implementations/custom-slot';
 
 const N = 200; // number of buttons rendered per iteration
 
@@ -128,12 +129,33 @@ const AriakitSlotted: React.FC<{ count: number; tick: number }> = ({ count, tick
   </>
 );
 
+const CustomDefault: React.FC<{ count: number; tick: number }> = ({ count, tick }) => (
+  <>
+    {Array.from({ length: count }, (_, i) => (
+      <CustomButton key={i} data-tick={tick} onClick={() => {}}>
+        item-{i}
+      </CustomButton>
+    ))}
+  </>
+);
+
+const CustomSlotted: React.FC<{ count: number; tick: number }> = ({ count, tick }) => (
+  <>
+    {Array.from({ length: count }, (_, i) => (
+      <CustomButton key={i} render={<a href={`#${i}`} className="link" />} data-tick={tick} onClick={() => {}}>
+        item-{i}
+      </CustomButton>
+    ))}
+  </>
+);
+
 const variants: Variant[] = [
   { name: 'plain-button',   Default: PlainDefault,   Slotted: PlainDefault   /* no slot — same as default */ },
   { name: 'manual-clone',   Default: ManualDefault,  Slotted: ManualSlotted  },
   { name: 'radix-slot',     Default: RadixDefault,   Slotted: RadixSlotted   },
   { name: 'base-ui-render', Default: BaseUIDefault,  Slotted: BaseUISlotted  },
   { name: 'ariakit-role',   Default: AriakitDefault, Slotted: AriakitSlotted },
+  { name: 'custom-slot',    Default: CustomDefault,  Slotted: CustomSlotted  },
 ];
 
 interface Harness {

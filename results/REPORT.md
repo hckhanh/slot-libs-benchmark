@@ -3,7 +3,7 @@
 > A side-by-side, reproducible comparison of every major React "slot" / "polymorphic component"
 > library, plus the impact of the **React Compiler** on each.
 
-**Generated:** 2026-05-04T16:49:41.031Z
+**Generated:** 2026-05-04T17:26:41.785Z
 
 ## Table of contents
 
@@ -25,13 +25,14 @@
 
 ## TL;DR
 
-- **Smallest slot library:** `ariakit-role` at 0.85 KB brotli (+0.74 KB over a plain button).
+- **Smallest slot library:** `custom-slot` at 0.38 KB brotli (+0.27 KB over a plain button).
 - **Largest:** `base-ui-render` at 1.73 KB brotli (+1.62 KB).
 - **Bundle delta across all libraries: under 2 KB brotli.** For most apps this is noise.
-- **Fastest slotted re-render:** `manual-clone` at 445 ops/sec (median of 3 runs).
-- **Slowest:** `radix-slot` at 225 ops/sec — 51% of the fastest.
-- **React Compiler speedup on stable-children re-renders: 56.1×–79.6×.**
-- **Compiler bailouts found:** 2 diagnostic(s) across the implementations. Reasons: *Cannot access refs during render*.
+- **Fastest slotted re-render:** `manual-clone` at 457 ops/sec (median of 3 runs).
+- **Slowest:** `radix-slot` at 227 ops/sec — 50% of the fastest.
+- **React Compiler speedup on stable-children re-renders: 54.4×–75.7×.**
+- **Compiler bailouts:** `manual-clone` (reason: *Cannot access refs during render*). The other 5 implementations compile cleanly.
+- 👀 **`custom-slot` (this repo's distilled design): 0.38 KB brotli — smaller than every "real" library — and 1.9× the slotted re-render throughput of `radix-slot`.** See [the deep-dive](#per-library-deep-dive).
 
 ---
 
@@ -84,6 +85,7 @@ Single-run snapshots (with sample counts and p99 latencies) are also included.
 | `radix-slot` | [`@radix-ui/react-slot`](https://www.radix-ui.com/primitives/docs/utilities/slot) | `<Slot>` component, `asChild` prop | [`radix-slot.tsx`](src/implementations/radix-slot.tsx) |
 | `base-ui-render` | [`@base-ui/react`](https://base-ui.com/react/utils/use-render) | `useRender` hook, `render` prop | [`base-ui-render.tsx`](src/implementations/base-ui-render.tsx) |
 | `ariakit-role` | [`@ariakit/react`](https://ariakit.org/components/role) | `<Role.button>`, `render` prop | [`ariakit-role.tsx`](src/implementations/ariakit-role.tsx) |
+| `custom-slot` | (this repo — distilled design) | `useSlot` hook, `render` prop | [`custom-slot.tsx`](src/implementations/custom-slot.tsx) |
 
 ### API at a glance
 
@@ -122,6 +124,7 @@ slot library adds to your app.
 | `radix-slot` | 2.19 KB | 0.99 KB | 0.91 KB | +0.80 KB |
 | `base-ui-render` | 4.45 KB | 1.93 KB | 1.73 KB | +1.62 KB |
 | `ariakit-role` | 1.93 KB | 0.94 KB | 0.85 KB | +0.74 KB |
+| `custom-slot` | 0.77 KB | 0.43 KB | 0.38 KB | +0.27 KB |
 
 ### Compiler bundle overhead
 
@@ -131,10 +134,11 @@ The compiler emits per-component scaffolding (an `_c(N)` cache + conditional upd
 | Implementation | Uncompiled brotli | Compiled brotli | Δ |
 | --- | ---: | ---: | ---: |
 | `plain-button` | 0.11 KB | 0.22 KB | +0.11 KB |
-| `manual-clone` | 0.36 KB | 0.36 KB | +-0.00 KB |
+| `manual-clone` | 0.36 KB | 0.36 KB | — *(bailout)* |
 | `radix-slot` | 0.91 KB | 1.03 KB | +0.12 KB |
 | `base-ui-render` | 1.73 KB | 1.87 KB | +0.14 KB |
 | `ariakit-role` | 0.85 KB | 0.98 KB | +0.12 KB |
+| `custom-slot` | 0.38 KB | 0.53 KB | +0.14 KB |
 
 `manual-clone`'s zero overhead isn't a win — it means the compiler **bailed out** entirely. See
 [the compiler section](#react-compiler) for why.
@@ -156,11 +160,12 @@ This isolates the price of importing a slot library at all.
 
 | Implementation | median ops/sec | min..max | rel. to `plain-button` |
 | --- | ---: | ---: | ---: |
-| `plain-button` | 658 | 647…663 | 100% |
-| `manual-clone` | 647 | 638…658 | 98% |
-| `radix-slot` | 658 | 627…659 | 100% |
-| `base-ui-render` | 557 | 546…564 | 85% |
-| `ariakit-role` | 533 | 513…540 | 81% |
+| `plain-button` | 639 | 623…650 | 100% |
+| `manual-clone` | 639 | 624…652 | 100% |
+| `radix-slot` | 622 | 618…658 | 97% |
+| `base-ui-render` | 533 | 524…564 | 84% |
+| `ariakit-role` | 518 | 499…519 | 81% |
+| `custom-slot` | 610 | 607…611 | 95% |
 
 ### Mount — slotted (`asChild` / `render` to `<a>`)
 
@@ -168,10 +173,11 @@ The actual work each library does when you swap the rendered element.
 
 | Implementation | median ops/sec | min..max | rel. to `manual-clone` |
 | --- | ---: | ---: | ---: |
-| `manual-clone` | 485 | 460…486 | 100% |
-| `radix-slot` | 351 | 342…353 | 72% |
-| `base-ui-render` | 446 | 427…457 | 92% |
-| `ariakit-role` | 396 | 391…410 | 82% |
+| `manual-clone` | 454 | 445…454 | 100% |
+| `radix-slot` | 317 | 317…328 | 70% |
+| `base-ui-render` | 432 | 431…434 | 95% |
+| `ariakit-role` | 389 | 388…392 | 86% |
+| `custom-slot` | 461 | 451…475 | 102% |
 
 ### Re-render — default tag (props change)
 
@@ -180,11 +186,12 @@ the reconciler is efficient when types match.
 
 | Implementation | median ops/sec | min..max | rel. to `plain-button` |
 | --- | ---: | ---: | ---: |
-| `plain-button` | 543 | 539…555 | 100% |
-| `manual-clone` | 530 | 526…554 | 98% |
-| `radix-slot` | 524 | 515…564 | 96% |
-| `base-ui-render` | 470 | 469…494 | 87% |
-| `ariakit-role` | 349 | 333…358 | 64% |
+| `plain-button` | 534 | 529…555 | 100% |
+| `manual-clone` | 531 | 528…543 | 99% |
+| `radix-slot` | 532 | 528…535 | 100% |
+| `base-ui-render` | 472 | 465…477 | 88% |
+| `ariakit-role` | 342 | 337…346 | 64% |
+| `custom-slot` | 528 | 511…529 | 99% |
 
 ### Re-render — slotted (props change)
 
@@ -193,10 +200,11 @@ their cost here.
 
 | Implementation | median ops/sec | min..max | rel. to `manual-clone` |
 | --- | ---: | ---: | ---: |
-| `manual-clone` | 445 | 431…467 | 100% |
-| `radix-slot` | 225 | 224…237 | 51% |
-| `base-ui-render` | 417 | 410…426 | 94% |
-| `ariakit-role` | 287 | 285…301 | 65% |
+| `manual-clone` | 457 | 443…468 | 100% |
+| `radix-slot` | 227 | 224…227 | 50% |
+| `base-ui-render` | 407 | 399…413 | 89% |
+| `ariakit-role` | 290 | 288…296 | 64% |
+| `custom-slot` | 439 | 367…439 | 96% |
 
 ### Single-run details (sample counts, p99 latencies)
 
@@ -206,39 +214,43 @@ For statistical context, the numbers from the most recent single run:
 
 | Implementation | ops/sec | avg ms | p99 ms | samples | rel. to `plain-button` |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| `plain-button` | 663 | 1.62 | 3.78 | 928 | 100% |
-| `manual-clone` | 658 | 1.62 | 3.57 | 926 | 99% |
-| `radix-slot` | 659 | 1.62 | 3.83 | 924 | 99% |
-| `base-ui-render` | 564 | 1.93 | 4.59 | 778 | 85% |
-| `ariakit-role` | 540 | 1.97 | 4.18 | 763 | 81% |
+| `plain-button` | 639 | 1.68 | 3.90 | 891 | 100% |
+| `manual-clone` | 652 | 1.63 | 3.73 | 919 | 102% |
+| `radix-slot` | 658 | 1.62 | 3.59 | 926 | 103% |
+| `base-ui-render` | 564 | 1.90 | 4.35 | 788 | 88% |
+| `ariakit-role` | 519 | 2.03 | 4.25 | 738 | 81% |
+| `custom-slot` | 611 | 1.74 | 3.75 | 862 | 96% |
 
 #### Mount — slotted
 
 | Implementation | ops/sec | avg ms | p99 ms | samples | rel. to `manual-clone` |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| `manual-clone` | 485 | 2.20 | 4.66 | 683 | 100% |
-| `radix-slot` | 351 | 2.98 | 5.37 | 504 | 72% |
-| `base-ui-render` | 457 | 2.33 | 4.79 | 645 | 94% |
-| `ariakit-role` | 410 | 2.58 | 5.37 | 582 | 85% |
+| `manual-clone` | 454 | 2.33 | 4.96 | 645 | 100% |
+| `radix-slot` | 328 | 3.19 | 5.80 | 471 | 72% |
+| `base-ui-render` | 432 | 2.46 | 5.09 | 611 | 95% |
+| `ariakit-role` | 392 | 2.71 | 5.63 | 553 | 86% |
+| `custom-slot` | 475 | 2.24 | 4.65 | 671 | 105% |
 
 #### Re-render — default tag
 
 | Implementation | ops/sec | avg ms | p99 ms | samples | rel. to `plain-button` |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| `plain-button` | 539 | 1.96 | 4.54 | 767 | 100% |
-| `manual-clone` | 530 | 1.99 | 4.51 | 754 | 98% |
-| `radix-slot` | 524 | 2.03 | 5.20 | 738 | 97% |
-| `base-ui-render` | 470 | 2.25 | 4.93 | 668 | 87% |
-| `ariakit-role` | 349 | 2.97 | 5.90 | 506 | 65% |
+| `plain-button` | 555 | 1.88 | 4.24 | 797 | 100% |
+| `manual-clone` | 543 | 1.92 | 4.44 | 781 | 98% |
+| `radix-slot` | 528 | 2.02 | 4.76 | 745 | 95% |
+| `base-ui-render` | 477 | 2.19 | 4.86 | 684 | 86% |
+| `ariakit-role` | 342 | 3.15 | 9.22 | 476 | 62% |
+| `custom-slot` | 528 | 2.05 | 5.35 | 731 | 95% |
 
 #### Re-render — slotted
 
 | Implementation | ops/sec | avg ms | p99 ms | samples | rel. to `manual-clone` |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| `manual-clone` | 467 | 2.25 | 5.05 | 668 | 100% |
-| `radix-slot` | 237 | 4.40 | 8.52 | 341 | 51% |
-| `base-ui-render` | 426 | 2.51 | 5.47 | 598 | 91% |
-| `ariakit-role` | 301 | 3.50 | 7.25 | 430 | 64% |
+| `manual-clone` | 468 | 2.28 | 5.69 | 657 | 100% |
+| `radix-slot` | 227 | 4.61 | 8.59 | 326 | 48% |
+| `base-ui-render` | 399 | 2.65 | 5.82 | 567 | 85% |
+| `ariakit-role` | 296 | 3.50 | 6.56 | 428 | 63% |
+| `custom-slot` | 439 | 2.38 | 5.38 | 631 | 94% |
 
 ---
 
@@ -259,10 +271,11 @@ compiler bails out and adds nothing.
 | Implementation | Uncompiled brotli | Compiled brotli | Δ |
 | --- | ---: | ---: | ---: |
 | `plain-button` | 0.11 KB | 0.22 KB | +0.11 KB |
-| `manual-clone` | 0.36 KB | 0.36 KB | +-0.00 KB |
+| `manual-clone` | 0.36 KB | 0.36 KB | — *(bailout)* |
 | `radix-slot` | 0.91 KB | 1.03 KB | +0.12 KB |
 | `base-ui-render` | 1.73 KB | 1.87 KB | +0.14 KB |
 | `ariakit-role` | 0.85 KB | 0.98 KB | +0.12 KB |
+| `custom-slot` | 0.38 KB | 0.53 KB | +0.14 KB |
 
 ### Re-render speedup with stable child props
 
@@ -274,11 +287,12 @@ React's reconciler can short-circuit immediately.
 
 | Implementation | uncompiled ops/sec | compiled ops/sec | speedup |
 | --- | ---: | ---: | ---: |
-| `plain-button` | 828 | 47,742 | **57.7×** |
-| `manual-clone` | 835 | 47,644 | **57.0×** |
-| `radix-slot` | 842 | 47,242 | **56.1×** |
-| `base-ui-render` | 680 | 44,442 | **65.4×** |
-| `ariakit-role` | 505 | 40,185 | **79.6×** |
+| `plain-button` | 825 | 47,472 | **57.5×** |
+| `manual-clone` | 839 | 47,238 | **56.3×** |
+| `radix-slot` | 848 | 46,130 | **54.4×** |
+| `base-ui-render` | 684 | 43,746 | **63.9×** |
+| `ariakit-role` | 514 | 38,866 | **75.7×** |
+| `custom-slot` | 800 | 45,152 | **56.4×** |
 
 Setup: `<BenchApp tick count=200>` renders **200 buttons whose props don't depend on
 `tick`** plus 1 dynamic indicator that does. We mount once, then re-render with a changing `tick`.
@@ -288,23 +302,25 @@ The bench measures pure re-render throughput.
 
 | Task | ops/sec | avg ms | p99 ms | samples |
 | --- | ---: | ---: | ---: | ---: |
-| `plain-button — uncompiled` | 828 | 1.25 | 2.90 | 1200 |
-| `plain-button — compiled` | 47,742 | 0.02 | 0.05 | 66299 |
-| `manual-clone — uncompiled` | 835 | 1.24 | 2.81 | 1214 |
-| `manual-clone — compiled` | 47,644 | 0.02 | 0.05 | 66894 |
-| `radix-slot — uncompiled` | 842 | 1.22 | 2.60 | 1229 |
-| `radix-slot — compiled` | 47,242 | 0.02 | 0.05 | 66185 |
-| `base-ui-render — uncompiled` | 680 | 1.53 | 3.44 | 983 |
-| `base-ui-render — compiled` | 44,442 | 0.02 | 0.05 | 61835 |
-| `ariakit-role — uncompiled` | 505 | 2.11 | 6.61 | 712 |
-| `ariakit-role — compiled` | 40,185 | 0.03 | 0.07 | 56018 |
+| `plain-button — uncompiled` | 825 | 1.25 | 2.93 | 1201 |
+| `plain-button — compiled` | 47,472 | 0.02 | 0.05 | 66427 |
+| `manual-clone — uncompiled` | 839 | 1.22 | 2.65 | 1232 |
+| `manual-clone — compiled` | 47,238 | 0.02 | 0.05 | 66345 |
+| `radix-slot — uncompiled` | 848 | 1.21 | 2.70 | 1244 |
+| `radix-slot — compiled` | 46,130 | 0.02 | 0.06 | 63720 |
+| `base-ui-render — uncompiled` | 684 | 1.50 | 3.14 | 1001 |
+| `base-ui-render — compiled` | 43,746 | 0.02 | 0.05 | 61397 |
+| `ariakit-role — uncompiled` | 514 | 2.00 | 3.81 | 752 |
+| `ariakit-role — compiled` | 38,866 | 0.03 | 0.08 | 52074 |
+| `custom-slot — uncompiled` | 800 | 1.30 | 3.05 | 1153 |
+| `custom-slot — compiled` | 45,152 | 0.02 | 0.06 | 60461 |
 
 A few things worth noting:
 
 - The **compiled** version of every library converges to ~40k–48k ops/sec. That's not the cost of
   the slot library — it's the cost of React's reconciler walking the tree and finding nothing to
   do. The slot library is no longer in the hot path because the JSX nodes are reused.
-- The **biggest absolute speedup** belongs to `ariakit-role` (79.6×). Its uncompiled
+- The **biggest absolute speedup** belongs to `ariakit-role` (75.7×). Its uncompiled
   re-render is the slowest, so the compiler eliminates the most absolute work.
 - The compiler doesn't change the *cost* of any single render — it eliminates renders that would
   otherwise be redundant.
@@ -390,6 +406,20 @@ intrinsic-element shortcuts.
 - **Why re-renders are slowest:** the most work per render — wrap/render handling, role
   normalization, and ref forwarding all run unconditionally.
 
+### `custom-slot` (this repo)
+
+A minimal hook-based slot distilled from what won and lost in the bench:
+
+- **Hook-based** like `useRender` — no extra reconciliation node like Radix's `<Slot>`.
+- **Render-prop API** — no `React.Children` walking. `render={<a/>}` is the element directly.
+- **Fast no-op path** — when `render` is absent, the hook returns `React.createElement(defaultTag, { ...props, ref })` immediately. No prop merging, no allocations beyond the spread.
+- **Compiler-clean ref merging** — chained callback refs only; never reads `ref.current` during render. `babel-plugin-react-compiler` can memoize the whole component (unlike `manual-clone`).
+- **Minimal core** — no state→data-attribute mapping, no `wrapElement`, no `Slottable`. Compose those as separate hooks if needed.
+
+The whole implementation is one ~70-line file
+([`src/implementations/custom-slot.tsx`](src/implementations/custom-slot.tsx)) — a lower bound on
+what a modern slot library can cost.
+
 ---
 
 <a id="decision-matrix"></a>
@@ -403,7 +433,8 @@ intrinsic-element shortcuts.
 | Need state→data-attribute mapping out of the box | `@base-ui/react` | `useRender` ships this; the others need manual wiring. |
 | Need ARIA-role correctness across many element types | `@ariakit/react` | `Role` handles role normalization for ~27 elements automatically. |
 | One-off `asChild` needed in a single component | hand-rolled inline | A 30-line implementation handles the 80% case. *But* it bails out of React Compiler; if you use the compiler, prefer a library. |
-| Bundle is *the* dominant constraint | any of them | All three are <1.6 KB brotli — the difference between them is < 1 KB. Pick on ergonomics, not bytes. |
+| Bundle is *the* dominant constraint | `custom-slot` | The custom hook from this repo is the smallest "real" slot — see the bundle table. |
+| Want a lean reference for what a slot library *should* cost | `custom-slot` | Hook-based, fast no-op path, compiler-clean refs, no extras. ~70 lines. |
 
 ---
 

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-05-04T16:47:01.652Z",
+  "generatedAt": "2026-05-04T17:24:31.994Z",
   "results": [
     {
       "name": "plain-button",
@@ -32,6 +32,12 @@
       "brotli": 874
     },
     {
+      "name": "custom-slot",
+      "raw": 790,
+      "gzip": 444,
+      "brotli": 392
+    },
+    {
       "name": "plain-button.compiled",
       "raw": 375,
       "gzip": 262,
@@ -60,6 +66,12 @@
       "raw": 2217,
       "gzip": 1099,
       "brotli": 999
+    },
+    {
+      "name": "custom-slot.compiled",
+      "raw": 1076,
+      "gzip": 606,
+      "brotli": 539
     }
   ],
   "baseline": "plain-button"

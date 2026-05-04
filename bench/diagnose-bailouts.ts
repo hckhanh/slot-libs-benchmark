@@ -11,7 +11,7 @@ const __dirname = dirname(fileURLToPath(import.meta.url));
 const root = resolve(__dirname, '..');
 const inDir = resolve(root, 'src/implementations');
 
-const targets = ['plain-button', 'manual-clone', 'radix-slot', 'base-ui-render', 'ariakit-role'];
+const targets = ['plain-button', 'manual-clone', 'radix-slot', 'base-ui-render', 'ariakit-role', 'custom-slot'];
 
 interface Diagnostic {
   file: string;

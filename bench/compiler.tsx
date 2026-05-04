@@ -32,12 +32,14 @@ import * as ManualSrc     from '../src/scenarios/manual-clone';
 import * as RadixSrc      from '../src/scenarios/radix-slot';
 import * as BaseUISrc     from '../src/scenarios/base-ui-render';
 import * as AriakitSrc    from '../src/scenarios/ariakit-role';
+import * as CustomSrc     from '../src/scenarios/custom-slot';
 
 import * as PlainComp     from '../src/scenarios/compiled/plain-button';
 import * as ManualComp    from '../src/scenarios/compiled/manual-clone';
 import * as RadixComp     from '../src/scenarios/compiled/radix-slot';
 import * as BaseUIComp    from '../src/scenarios/compiled/base-ui-render';
 import * as AriakitComp   from '../src/scenarios/compiled/ariakit-role';
+import * as CustomComp    from '../src/scenarios/compiled/custom-slot';
 
 interface Pair {
   name: string;
@@ -51,6 +53,7 @@ const pairs: Pair[] = [
   { name: 'radix-slot',     uncompiled: RadixSrc.BenchApp,    compiled: RadixComp.BenchApp   },
   { name: 'base-ui-render', uncompiled: BaseUISrc.BenchApp,   compiled: BaseUIComp.BenchApp  },
   { name: 'ariakit-role',   uncompiled: AriakitSrc.BenchApp,  compiled: AriakitComp.BenchApp },
+  { name: 'custom-slot',    uncompiled: CustomSrc.BenchApp,   compiled: CustomComp.BenchApp  },
 ];
 
 const N = Number(process.env.N ?? 200);

@@ -26,6 +26,7 @@ const targets: Target[] = [
   { name: 'radix-slot', entry: 'src/implementations/radix-slot.tsx' },
   { name: 'base-ui-render', entry: 'src/implementations/base-ui-render.tsx' },
   { name: 'ariakit-role', entry: 'src/implementations/ariakit-role.tsx' },
+  { name: 'custom-slot', entry: 'src/implementations/custom-slot.tsx' },
   // React-Compiler-compiled variants — same surface, but with memoization scaffolding.
   // `react/compiler-runtime` is part of React 19 so it stays external.
   { name: 'plain-button.compiled', entry: 'src/implementations/compiled/plain-button.tsx' },
@@ -33,6 +34,7 @@ const targets: Target[] = [
   { name: 'radix-slot.compiled', entry: 'src/implementations/compiled/radix-slot.tsx' },
   { name: 'base-ui-render.compiled', entry: 'src/implementations/compiled/base-ui-render.tsx' },
   { name: 'ariakit-role.compiled', entry: 'src/implementations/compiled/ariakit-role.tsx' },
+  { name: 'custom-slot.compiled', entry: 'src/implementations/compiled/custom-slot.tsx' },
 ];
 
 interface Result {

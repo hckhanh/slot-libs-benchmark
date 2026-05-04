@@ -2,9 +2,11 @@
 
 A side-by-side, reproducible benchmark of every major React **slot / polymorphic-component**
 library — `@radix-ui/react-slot`, `@base-ui/react` (`useRender`),
-`@ariakit/react` (`Role`) — plus the impact of `babel-plugin-react-compiler` on each.
+`@ariakit/react` (`Role`) — plus a hand-rolled `cloneElement` baseline and a **distilled
+design** (`custom-slot`) that takes the wins from each library and drops the costs. Also
+measures the impact of `babel-plugin-react-compiler` on every implementation.
 
-All five implementations expose the **same surface**: a `<Button>` that renders as `<button>` by
+All six implementations expose the **same surface**: a `<Button>` that renders as `<button>` by
 default and can switch to any other element while merging `className`, event handlers, and refs.
 
 ## 📊 The full report
@@ -14,19 +16,21 @@ per-library deep dive, React Compiler section, decision matrix, caveats, full ap
 
 ## TL;DR
 
-- **Bundle:** every slot library lands between **0.87 KB and 1.56 KB brotli**. The delta between
-  them (<1 KB) is noise next to React itself.
-- **Runtime — mount, no slot:** `radix-slot` is essentially free; `base-ui-render` and
-  `ariakit-role` cost ~15–20% over a plain button because their machinery runs unconditionally.
-- **Runtime — slotted re-render:** `radix-slot` is the slowest (~50% of `manual-clone`'s
-  throughput) because `<Slot>` re-walks `React.Children` every render. `base-ui-render` is the
-  fastest non-naïve option here.
-- **React Compiler:** a tiny **+0.1–0.16 KB brotli** per component buys **~57–77× speedup** on
-  pure re-renders when child props are stable. The slot library determines per-render cost; the
-  compiler determines how often you pay it.
+- **Bundle:** existing slot libraries land between **0.85 KB and 1.73 KB brotli**. The custom
+  hook in this repo (`custom-slot`, ~70 lines) lands at **0.38 KB** — half of the smallest
+  library — while passing every other axis of the bench.
+- **Runtime — mount, no slot:** `radix-slot` and `custom-slot` are ~95–97% of plain-button
+  throughput. `base-ui-render` and `ariakit-role` cost ~15–20% because their machinery runs
+  unconditionally.
+- **Runtime — slotted re-render:** `radix-slot` is the slowest (~50% of `manual-clone`)
+  because `<Slot>` re-walks `React.Children` every render. `custom-slot` is **1.9× faster than
+  `radix-slot`** here and within noise of the naïve `manual-clone` baseline.
+- **React Compiler:** a tiny **+0.1–0.16 KB brotli** per component buys **~54–76× speedup**
+  on pure re-renders when child props are stable. The slot library determines per-render cost;
+  the compiler determines how often you pay it.
 - **Hand-rolled `asChild` bails out of the compiler entirely** because the standard
-  `mergeRefs` helper reads `ref.current` during render. Use a library if you're using the
-  compiler.
+  `mergeRefs` helper reads `ref.current` during render. `custom-slot` was specifically
+  designed to avoid this — use a library (or `custom-slot`) if you're using the compiler.
 
 ## Quick start
 
@@ -55,6 +59,7 @@ bun run bench:report    # merges everything → results/REPORT.md
 | `radix-slot`     | [`@radix-ui/react-slot`](https://www.radix-ui.com/primitives/docs/utilities/slot) | `<Slot>` + `asChild` prop        |
 | `base-ui-render` | [`@base-ui/react`](https://base-ui.com/react/utils/use-render)         | `useRender` hook + `render` prop |
 | `ariakit-role`   | [`@ariakit/react`](https://ariakit.org/components/role)                           | `<Role.button>` + `render` prop  |
+| `custom-slot`    | (this repo — distilled design)                                                  | `useSlot` hook + `render` prop   |
 
 ## Layout
 

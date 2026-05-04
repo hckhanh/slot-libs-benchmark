@@ -1,138 +1,166 @@
 {
-  "generatedAt": "2026-05-04T16:49:22.866Z",
+  "generatedAt": "2026-05-04T17:23:45.761Z",
   "runs": 3,
   "N": 200,
   "mountDefault": [
     {
       "name": "plain-button",
-      "opsPerSec": 657.9720517720599,
-      "opsPerSecMin": 647.2458598518906,
-      "opsPerSecMax": 662.687753592203,
+      "opsPerSec": 638.5700337572141,
+      "opsPerSecMin": 622.5068915002947,
+      "opsPerSecMax": 650.3119802427415,
       "runs": 3
     },
     {
       "name": "manual-clone",
-      "opsPerSec": 646.6908775217415,
-      "opsPerSecMin": 638.0725000801222,
-      "opsPerSecMax": 657.6092283177937,
+      "opsPerSec": 638.6783657320101,
+      "opsPerSecMin": 623.7135651967953,
+      "opsPerSecMax": 652.4933677159628,
       "runs": 3
     },
     {
       "name": "radix-slot",
-      "opsPerSec": 658.4412116905553,
-      "opsPerSecMin": 627.2916382521031,
-      "opsPerSecMax": 658.9598041667488,
+      "opsPerSec": 622.2505587620508,
+      "opsPerSecMin": 617.7229542484138,
+      "opsPerSecMax": 657.6100804966695,
       "runs": 3
     },
     {
       "name": "base-ui-render",
-      "opsPerSec": 557.3361074673062,
-      "opsPerSecMin": 545.6118239457237,
-      "opsPerSecMax": 564.0368225876948,
+      "opsPerSec": 533.3413227646905,
+      "opsPerSecMin": 524.3650006517568,
+      "opsPerSecMax": 563.78252302193,
       "runs": 3
     },
     {
       "name": "ariakit-role",
-      "opsPerSec": 532.7397679636348,
-      "opsPerSecMin": 513.0043793691231,
-      "opsPerSecMax": 539.6161534242369,
+      "opsPerSec": 517.6765454587988,
+      "opsPerSecMin": 499.1574166783331,
+      "opsPerSecMax": 519.0739871540851,
+      "runs": 3
+    },
+    {
+      "name": "custom-slot",
+      "opsPerSec": 609.5450078065452,
+      "opsPerSecMin": 607.4917375301687,
+      "opsPerSecMax": 610.6414829041212,
       "runs": 3
     }
   ],
   "mountSlotted": [
     {
       "name": "manual-clone",
-      "opsPerSec": 484.5028005983514,
-      "opsPerSecMin": 459.6116787521547,
-      "opsPerSecMax": 486.2611521195461,
+      "opsPerSec": 453.6359777879794,
+      "opsPerSecMin": 445.0562797820847,
+      "opsPerSecMax": 454.31565431947826,
       "runs": 3
     },
     {
       "name": "radix-slot",
-      "opsPerSec": 350.6345768445919,
-      "opsPerSecMin": 341.72586312096126,
-      "opsPerSecMax": 353.05507951357225,
+      "opsPerSec": 317.10551000529915,
+      "opsPerSecMin": 317.0540605299482,
+      "opsPerSecMax": 327.8843268298184,
       "runs": 3
     },
     {
       "name": "base-ui-render",
-      "opsPerSec": 445.8941517284591,
-      "opsPerSecMin": 427.27452090408593,
-      "opsPerSecMax": 457.10233522411437,
+      "opsPerSec": 432.07526152421383,
+      "opsPerSecMin": 431.3561072797946,
+      "opsPerSecMax": 434.1109930770973,
       "runs": 3
     },
     {
       "name": "ariakit-role",
-      "opsPerSec": 395.8735439335937,
-      "opsPerSecMin": 391.43743978886886,
-      "opsPerSecMax": 409.8509543693029,
+      "opsPerSec": 388.50539987107027,
+      "opsPerSecMin": 388.0491690449392,
+      "opsPerSecMax": 391.8666247440413,
+      "runs": 3
+    },
+    {
+      "name": "custom-slot",
+      "opsPerSec": 460.9920342235771,
+      "opsPerSecMin": 451.4046542999558,
+      "opsPerSecMax": 474.8333342511606,
       "runs": 3
     }
   ],
   "updateDefault": [
     {
       "name": "plain-button",
-      "opsPerSec": 542.7875706445975,
-      "opsPerSecMin": 539.1495709354673,
-      "opsPerSecMax": 554.9571598656659,
+      "opsPerSec": 534.2988051429171,
+      "opsPerSecMin": 529.0832313842966,
+      "opsPerSecMax": 554.8378637488232,
       "runs": 3
     },
     {
       "name": "manual-clone",
-      "opsPerSec": 529.5709429991329,
-      "opsPerSecMin": 525.9038919945687,
-      "opsPerSecMax": 554.3285493935746,
+      "opsPerSec": 531.0630668306909,
+      "opsPerSecMin": 528.2624966609998,
+      "opsPerSecMax": 542.5994330796059,
       "runs": 3
     },
     {
       "name": "radix-slot",
-      "opsPerSec": 523.6837883926783,
-      "opsPerSecMin": 514.9826113068816,
-      "opsPerSecMax": 563.8006502226277,
+      "opsPerSec": 532.2446419975461,
+      "opsPerSecMin": 527.9742550703152,
+      "opsPerSecMax": 534.820039005282,
       "runs": 3
     },
     {
       "name": "base-ui-render",
-      "opsPerSec": 470.3561828291297,
-      "opsPerSecMin": 468.8947441602908,
-      "opsPerSecMax": 494.49254764888207,
+      "opsPerSec": 472.4038897449042,
+      "opsPerSecMin": 464.89054986860737,
+      "opsPerSecMax": 476.90890429979004,
       "runs": 3
     },
     {
       "name": "ariakit-role",
-      "opsPerSec": 349.2949011096287,
-      "opsPerSecMin": 333.3235035864657,
-      "opsPerSecMax": 358.3979581318464,
+      "opsPerSec": 341.84658535074766,
+      "opsPerSecMin": 336.73414673211806,
+      "opsPerSecMax": 346.07972811367864,
+      "runs": 3
+    },
+    {
+      "name": "custom-slot",
+      "opsPerSec": 528.4795598468779,
+      "opsPerSecMin": 510.6862004291505,
+      "opsPerSecMax": 529.325196686884,
       "runs": 3
     }
   ],
   "updateSlotted": [
     {
       "name": "manual-clone",
-      "opsPerSec": 445.02848321797194,
-      "opsPerSecMin": 431.3802158711271,
-      "opsPerSecMax": 467.10137108102157,
+      "opsPerSec": 456.9068522813627,
+      "opsPerSecMin": 443.271701988441,
+      "opsPerSecMax": 468.36869394759975,
       "runs": 3
     },
     {
       "name": "radix-slot",
-      "opsPerSec": 225.38904456964016,
-      "opsPerSecMin": 223.58299970072648,
-      "opsPerSecMax": 236.50081800768348,
+      "opsPerSec": 226.78045677822575,
+      "opsPerSecMin": 224.42722392781073,
+      "opsPerSecMax": 226.9549205199095,
       "runs": 3
     },
     {
       "name": "base-ui-render",
-      "opsPerSec": 417.4577723143004,
-      "opsPerSecMin": 409.7125439711586,
-      "opsPerSecMax": 426.0008999570252,
+      "opsPerSec": 407.0721723279714,
+      "opsPerSecMin": 398.91876842587686,
+      "opsPerSecMax": 413.3623345529864,
       "runs": 3
     },
     {
       "name": "ariakit-role",
-      "opsPerSec": 287.14027316697906,
-      "opsPerSecMin": 285.1725754291726,
-      "opsPerSecMax": 301.18880478819835,
+      "opsPerSec": 290.4698426472765,
+      "opsPerSecMin": 287.75957029194416,
+      "opsPerSecMax": 295.61768310685056,
+      "runs": 3
+    },
+    {
+      "name": "custom-slot",
+      "opsPerSec": 438.91783371173824,
+      "opsPerSecMin": 367.21473137736257,
+      "opsPerSecMax": 439.35932306770576,
       "runs": 3
     }
   ]

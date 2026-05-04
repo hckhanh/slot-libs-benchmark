@@ -102,13 +102,18 @@ function compilerOverheadTable() {
     '| Implementation | Uncompiled brotli | Compiled brotli | Δ |',
     '| --- | ---: | ---: | ---: |',
   ];
-  const names = ['plain-button', 'manual-clone', 'radix-slot', 'base-ui-render', 'ariakit-role'];
+  const names = ['plain-button', 'manual-clone', 'radix-slot', 'base-ui-render', 'ariakit-role', 'custom-slot'];
+  // A library "bailed out" if the compiler diagnostic logger reported any error against it.
+  const bailedOut = new Set(bailouts?.diagnostics.map((d) => d.file) ?? []);
   for (const n of names) {
     const u = bundle!.results.find((r) => r.name === n);
     const c = bundle!.results.find((r) => r.name === `${n}.compiled`);
     if (!u || !c) continue;
     const d = c.brotli - u.brotli;
-    lines.push(`| \`${n}\` | ${kb(u.brotli)} | ${kb(c.brotli)} | ${d === 0 ? '+0.00 KB *(bailout)*' : '+' + kb(d)} |`);
+    const cell = bailedOut.has(n)
+      ? '— *(bailout)*'
+      : `${d >= 0 ? '+' : '−'}${kb(Math.abs(d))}`;
+    lines.push(`| \`${n}\` | ${kb(u.brotli)} | ${kb(c.brotli)} | ${cell} |`);
   }
   return lines.join('\n');
 }
@@ -196,7 +201,20 @@ const tldr = (() => {
 
   if (bailouts && bailouts.diagnostics.length > 0) {
     const reasons = new Set(bailouts.diagnostics.map((d) => d.reason));
-    lines.push(`- **Compiler bailouts found:** ${bailouts.diagnostics.length} diagnostic(s) across the implementations. Reasons: ${[...reasons].map((r) => `*${r}*`).join(', ')}.`);
+    const bailedOut = new Set(bailouts.diagnostics.map((d) => d.file));
+    const totalImpls = bundle.results.filter((r) => !r.name.endsWith('.compiled')).length;
+    lines.push(`- **Compiler bailouts:** ${[...bailedOut].map((f) => `\`${f}\``).join(', ')} (reason: ${[...reasons].map((r) => `*${r}*`).join(', ')}). The other ${totalImpls - bailedOut.size} implementations compile cleanly.`);
+  }
+
+  // Custom-slot story — call out explicitly because it wasn't there to start with.
+  if (multi) {
+    const cs = bundle.results.find((r) => r.name === 'custom-slot');
+    const csUpdate = multi.updateSlotted.find((r) => r.name === 'custom-slot');
+    const radix = multi.updateSlotted.find((r) => r.name === 'radix-slot');
+    if (cs && csUpdate && radix) {
+      const ratio = csUpdate.opsPerSec / radix.opsPerSec;
+      lines.push(`- 👀 **\`custom-slot\` (this repo's distilled design): ${kb(cs.brotli)} brotli — smaller than every "real" library — and ${ratio.toFixed(1)}× the slotted re-render throughput of \`radix-slot\`.** See [the deep-dive](#per-library-deep-dive).`);
+    }
   }
 
   return lines.join('\n');
@@ -248,7 +266,21 @@ intrinsic-element shortcuts.
 - **Why default-tag is ~17% slower:** the abstraction runs even without \`render\`/\`wrapElement\`
   to handle ARIA role normalization.
 - **Why re-renders are slowest:** the most work per render — wrap/render handling, role
-  normalization, and ref forwarding all run unconditionally.`;
+  normalization, and ref forwarding all run unconditionally.
+
+### \`custom-slot\` (this repo)
+
+A minimal hook-based slot distilled from what won and lost in the bench:
+
+- **Hook-based** like \`useRender\` — no extra reconciliation node like Radix's \`<Slot>\`.
+- **Render-prop API** — no \`React.Children\` walking. \`render={<a/>}\` is the element directly.
+- **Fast no-op path** — when \`render\` is absent, the hook returns \`React.createElement(defaultTag, { ...props, ref })\` immediately. No prop merging, no allocations beyond the spread.
+- **Compiler-clean ref merging** — chained callback refs only; never reads \`ref.current\` during render. \`babel-plugin-react-compiler\` can memoize the whole component (unlike \`manual-clone\`).
+- **Minimal core** — no state→data-attribute mapping, no \`wrapElement\`, no \`Slottable\`. Compose those as separate hooks if needed.
+
+The whole implementation is one ~70-line file
+([\`src/implementations/custom-slot.tsx\`](src/implementations/custom-slot.tsx)) — a lower bound on
+what a modern slot library can cost.`;
 
 // ---- decision matrix --------------------------------------------------------
 
@@ -259,7 +291,8 @@ const decisionMatrix = `| Use case | Recommendation | Why |
 | Need state→data-attribute mapping out of the box | \`@base-ui/react\` | \`useRender\` ships this; the others need manual wiring. |
 | Need ARIA-role correctness across many element types | \`@ariakit/react\` | \`Role\` handles role normalization for ~27 elements automatically. |
 | One-off \`asChild\` needed in a single component | hand-rolled inline | A 30-line implementation handles the 80% case. *But* it bails out of React Compiler; if you use the compiler, prefer a library. |
-| Bundle is *the* dominant constraint | any of them | All three are <1.6 KB brotli — the difference between them is < 1 KB. Pick on ergonomics, not bytes. |`;
+| Bundle is *the* dominant constraint | \`custom-slot\` | The custom hook from this repo is the smallest "real" slot — see the bundle table. |
+| Want a lean reference for what a slot library *should* cost | \`custom-slot\` | Hook-based, fast no-op path, compiler-clean refs, no extras. ~70 lines. |`;
 
 // ---- environment block ------------------------------------------------------
 
@@ -404,6 +437,7 @@ Single-run snapshots (with sample counts and p99 latencies) are also included.` 
 | \`radix-slot\` | [\`@radix-ui/react-slot\`](https://www.radix-ui.com/primitives/docs/utilities/slot) | \`<Slot>\` component, \`asChild\` prop | [\`radix-slot.tsx\`](src/implementations/radix-slot.tsx) |
 | \`base-ui-render\` | [\`@base-ui/react\`](https://base-ui.com/react/utils/use-render) | \`useRender\` hook, \`render\` prop | [\`base-ui-render.tsx\`](src/implementations/base-ui-render.tsx) |
 | \`ariakit-role\` | [\`@ariakit/react\`](https://ariakit.org/components/role) | \`<Role.button>\`, \`render\` prop | [\`ariakit-role.tsx\`](src/implementations/ariakit-role.tsx) |
+| \`custom-slot\` | (this repo — distilled design) | \`useSlot\` hook, \`render\` prop | [\`custom-slot.tsx\`](src/implementations/custom-slot.tsx) |
 
 ### API at a glance
 

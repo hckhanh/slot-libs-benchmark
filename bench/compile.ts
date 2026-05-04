@@ -19,6 +19,7 @@ const targets = [
   'radix-slot',
   'base-ui-render',
   'ariakit-role',
+  'custom-slot',
 ];
 
 const passes: { label: string; inDir: string; outDir: string }[] = [
